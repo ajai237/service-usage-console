@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f6" />
+    <title>Service Usage · Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Northstar home"
+          ><span class="brand-mark"><i></i><i></i><i></i></span
+          ><span>northstar<span class="brand-light">/ops</span></span></a
+        >
+        <div class="workspace">
+          <span class="workspace-icon">S</span
+          ><span><b>SafeAI</b><small>Production workspace</small></span
+          ><span class="chevron">⌄</span>
+        </div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav>
+          <a class="nav-item active" href="#overview"
+            ><span class="nav-icon">◫</span>Overview</a
+          ><a class="nav-item" href="#services"
+            ><span class="nav-icon">▦</span>Services<span
+              class="nav-count"
+              id="nav-service-count"
+              >8</span
+            ></a
+          ><a class="nav-item" href="#data-quality"
+            ><span class="nav-icon">◈</span>Data quality</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="health-card">
+            <span class="health-dot"></span>
+            <div>
+              <strong>October dataset loaded</strong
+              ><small>Oct 1–30, 2026</small>
+            </div>
+          </div>
+          <div class="profile">
+            <div class="avatar">AJ</div>
+            <div><b>Ajai</b><small>Operations</small></div>
+            <span class="more">···</span>
+          </div>
+        </div>
+      </aside>
+      <main id="overview">
+        <header class="topbar">
+          <div class="crumb">
+            <span>Operations</span><span class="slash">/</span
+            ><b>Service usage</b>
+          </div>
+          <div class="top-actions">
+            <span class="period-label"
+              ><span class="live-dot"></span> OCTOBER 2026</span
+            ><button
+              class="icon-btn"
+              id="refresh"
+              title="Refresh data"
+              aria-label="Refresh data"
+            >
+              ↻
+            </button>
+            <div class="top-avatar">AJ</div>
+          </div>
+        </header>
+        <div class="content">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> DAILY OPERATIONS BRIEF
+              </div>
+              <h1>Service usage</h1>
+              <p class="subtitle">
+                A clear view of traffic, reliability, and spend across your
+                services.
+              </p>
+            </div>
+            <div class="updated">
+              <span class="tiny-green"></span
+              ><span>Updated <b id="updated-at">just now</b></span>
+            </div>
+          </section>
+          <section class="filterbar" aria-label="Dashboard filters">
+            <div class="filter-left">
+              <details class="service-picker" id="service-picker">
+                <summary aria-label="Service filter: All services">
+                  <span class="control-label">SERVICE</span
+                  ><span id="service-caption">All services</span
+                  ><i aria-hidden="true"></i>
+                </summary>
+                <fieldset id="service-options">
+                  <legend>Filter by service</legend>
+                </fieldset>
+              </details>
+              <div class="date-controls">
+                <span class="control-label">PERIOD</span
+                ><button class="date-pill" data-days="7">7 days</button
+                ><button class="date-pill" data-days="14">14 days</button
+                ><button class="date-pill selected" data-days="30">
+                  30 days</button
+                ><input id="date-from" type="hidden" /><input
+                  id="date-to"
+                  type="hidden"
+                />
+                <button
+                  id="range-trigger"
+                  class="range-trigger"
+                  aria-haspopup="dialog"
+                >
+                  <span class="calendar-icon" aria-hidden="true"></span
+                  ><span id="range-caption">Date range</span
+                  ><span aria-hidden="true">⌄</span>
+                </button>
+                <dialog id="calendar" aria-labelledby="calendar-title">
+                  <header>
+                    <h2 id="calendar-title">Reporting period</h2>
+                    <button id="calendar-close" aria-label="Close calendar">
+                      ×
+                    </button>
+                  </header>
+                  <div class="range-fields">
+                    <button data-edge="start">
+                      <small>START DATE</small><strong></strong></button
+                    ><button data-edge="end">
+                      <small>END DATE</small><strong></strong>
+                    </button>
+                  </div>
+                  <div class="month-nav">
+                    <button id="month-prev" aria-label="Previous month">
+                      ‹</button
+                    ><strong id="calendar-month" aria-live="polite"></strong
+                    ><button id="month-next" aria-label="Next month">›</button>
+                  </div>
+                  <div class="weekdays" aria-hidden="true">
+                    <span>Mo</span><span>Tu</span><span>We</span><span>Th</span
+                    ><span>Fr</span><span>Sa</span><span>Su</span>
+                  </div>
+                  <div id="calendar-days"></div>
+                  <div class="calendar-footer">
+                    <span id="range-count"></span
+                    ><button id="range-apply">Apply range</button>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+            <label class="search"
+              ><span>⌕</span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search services or regions…"
+              /><kbd>⌘ K</kbd></label
+            >
+          </section>
+          <div class="filter-note" id="filter-note" hidden></div>
+          <section class="kpi-grid" aria-label="Key service metrics">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-name">TOTAL REQUESTS</span
+                ><span class="kpi-icon blue">↗</span>
+              </div>
+              <div class="kpi-value" id="kpi-requests">—</div>
+              <div class="kpi-foot">
+                <span class="trend neutral" id="requests-change">—</span
+                ><span>vs previous period</span>
+              </div>
+              <div class="sparkline" id="spark-requests"></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-name">ERROR RATE</span
+                ><span class="kpi-icon coral">⌁</span>
+              </div>
+              <div class="kpi-value" id="kpi-errors">—</div>
+              <div class="kpi-foot">
+                <span class="trend neutral" id="errors-change">—</span
+                ><span>vs previous period</span>
+              </div>
+              <div class="sparkline" id="spark-errors"></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-name">INFRASTRUCTURE SPEND</span
+                ><span class="kpi-icon violet">$</span>
+              </div>
+              <div class="kpi-value" id="kpi-cost">—</div>
+              <div class="kpi-foot">
+                <span class="trend neutral" id="cost-change">—</span
+                ><span>vs previous period</span>
+              </div>
+              <div class="sparkline" id="spark-cost"></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-name">AVG. P95 LATENCY</span
+                ><span class="kpi-icon amber">◷</span>
+              </div>
+              <div class="kpi-value" id="kpi-latency">—</div>
+              <div class="kpi-foot">
+                <span class="trend neutral" id="latency-change">—</span
+                ><span>vs previous period</span>
+              </div>
+              <div class="sparkline" id="spark-latency"></div>
+            </article>
+          </section>
+          <section class="main-grid">
+            <article class="panel traffic-panel">
+              <div class="panel-head">
+                <div>
+                  <div class="section-kicker">THROUGHPUT</div>
+                  <h2>Request volume</h2>
+                  <p>Daily request count across selected services</p>
+                </div>
+                <div class="chart-legend">
+                  <span><i class="legend-dot requests-dot"></i>Requests</span>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <div class="chart-ylabels">
+                  <span id="y-top">—</span><span id="y-mid">—</span
+                  ><span>0</span>
+                </div>
+                <div class="chart-area">
+                  <svg
+                    id="traffic-chart"
+                    role="img"
+                    aria-label="Daily request volume chart"
+                    viewBox="0 0 900 250"
+                    preserveAspectRatio="none"
+                  ></svg>
+                  <div class="chart-xlabels" id="chart-labels"></div>
+                </div>
+              </div>
+              <div class="chart-foot">
+                <span><span class="mini-dot"></span> Daily activity</span
+                ><span id="chart-range">—</span>
+              </div>
+            </article>
+            <article class="panel insight-panel">
+              <div class="panel-head">
+                <div>
+                  <div class="section-kicker">NEEDS ATTENTION</div>
+                  <h2>Signals to review</h2>
+                  <p>Patterns worth a closer look</p>
+                </div>
+                <span class="signal-count" id="signal-count">0</span>
+              </div>
+              <div id="signals" class="signals"></div>
+              <div class="insight-footer">
+                <span class="insight-spark">✳</span
+                ><span>Signals are based on the selected time window.</span>
+              </div>
+            </article>
+          </section>
+          <section class="panel services-panel" id="services">
+            <div class="panel-head service-head">
+              <div>
+                <div class="section-kicker">SERVICE HEALTH</div>
+                <h2>Service breakdown</h2>
+                <p>Reliability and usage at a glance</p>
+              </div>
+              <div class="table-actions">
+                <span id="service-total">8 services</span
+                ><button class="export-btn" id="export">
+                  ↧ <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SERVICE</th>
+                    <th>STATUS</th>
+                    <th class="numeric">REQUESTS</th>
+                    <th>ERROR RATE</th>
+                    <th
+                      title="95th percentile of available daily p95 observations"
+                    >
+                      P95 OF DAILY P95
+                    </th>
+                    <th class="numeric">COST</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="service-table"></tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span id="table-summary">—</span
+              ><span
+                >Sorted by attention score
+                <span class="sort-arrows">↕</span></span
+              >
+            </div>
+          </section>
+          <section class="data-quality panel" id="data-quality">
+            <div class="quality-icon">✳</div>
+            <div class="quality-copy">
+              <div class="section-kicker">DATA QUALITY</div>
+              <h2>We found a few rough edges</h2>
+              <p id="quality-summary">
+                Review exclusions and normalizations applied to keep the metrics
+                useful.
+              </p>
+            </div>
+            <div class="quality-items" id="quality-items"></div>
+            <button
+              class="quality-toggle"
+              id="quality-toggle"
+              aria-expanded="false"
+            >
+              Details <span>⌄</span>
+            </button>
+            <div class="quality-detail" id="quality-detail" hidden></div>
+          </section>
+          <footer>
+            <span>Northstar Operations Console</span
+            ><span>Reporting window · <b>Oct 01 — Oct 30, 2026</b></span
+            ><span>Local data · 30 days</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/calendar.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
